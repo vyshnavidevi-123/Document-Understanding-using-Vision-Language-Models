@@ -1,0 +1,47 @@
+# Central configuration for all four fine-tuning tasks.
+# Override any value from the CLI, e.g. --epochs 20
+
+layoutlmv3:
+  base_model: "microsoft/layoutlmv3-base"
+  labels: ["O", "B-HEADER", "I-HEADER", "B-QUESTION", "I-QUESTION", "B-ANSWER", "I-ANSWER"]
+  max_seq_length: 512
+  learning_rate: 5e-5
+  epochs: 15
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.1
+    target_modules: ["query", "value"]
+
+donut:
+  base_model: "naver-clova-ix/donut-base"
+  image_size: [960, 1280]
+  max_length: 768
+  learning_rate: 3e-5
+  epochs: 10
+  batch_size: 2
+  gradient_accumulation_steps: 8
+
+trocr:
+  base_model: "microsoft/trocr-base-printed"
+  max_length: 128
+  learning_rate: 4e-5
+  epochs: 8
+  batch_size: 8
+
+forgery:
+  base_model: "google/vit-base-patch16-224"
+  num_labels: 2  # genuine, tampered
+  learning_rate: 2e-5
+  epochs: 10
+  batch_size: 16
+
+paths:
+  checkpoints_dir: "checkpoints"
+  data_dir: "data"
+  logs_dir: "logs"
+
+seed: 42
+mixed_precision: "fp16"
