@@ -54,8 +54,7 @@ def run_pipeline(image_path: str, doc_type_hint: str = None):
         result["forgery_check"] = forgery_predict(image_path, CHECKPOINTS["forgery"])
     except Exception as e:
         result["forgery_check"] = {"error": f"forgery model not available: {e}"}
-
-    # 2. Structured parse via Donut (best for templated ID docs)
+    
     if doc_type_hint in (None, "idcard", "aadhaar", "pan", "passport"):
         try:
             from src.models.donut_parser import parse_document
@@ -63,7 +62,6 @@ def run_pipeline(image_path: str, doc_type_hint: str = None):
         except Exception as e:
             result["donut_parse"] = {"error": f"donut model not available: {e}"}
 
-    # 3. Field extraction via LayoutLMv3 (best for variable-layout invoices/forms)
     if doc_type_hint in (None, "invoice", "form"):
         try:
             from src.models.layoutlmv3_extractor import extract_fields
