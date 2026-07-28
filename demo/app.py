@@ -1,10 +1,3 @@
-"""
-Interactive Gradio demo — upload a document image, see extracted fields and
-the forgery-risk score live. This is the kind of demo link worth putting in
-a resume/GitHub README under "Show Us What You've Built".
-
-Run: python demo/app.py
-"""
 import json
 import sys
 from pathlib import Path
