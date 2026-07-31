@@ -17,10 +17,6 @@ from pathlib import Path
 
 
 def build_donut_target(question: str, answer: str) -> str:
-    """
-    Donut is trained to autoregressively decode an XML-like task sequence.
-    We use a simple schema: <s_docvqa><s_question>...</s_question><s_answer>...</s_answer></s_docvqa>
-    """
     return f"<s_docvqa><s_question>{question}</s_question><s_answer>{answer}</s_answer></s_docvqa>"
 
 
